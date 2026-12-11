@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -10,7 +11,7 @@ body {
   font-family: Arial, sans-serif;
   background: #101827;
   color: white;
-  padding: 20px;
+  padding: 16px;
 }
 h1 { color: #65d6ad; }
 .card {
@@ -19,42 +20,62 @@ h1 { color: #65d6ad; }
   margin: 14px 0;
   border-radius: 12px;
 }
-.note { color: #b9c7d8; }
+.note { color: #b9c7d8; font-size: 13px; }
 </style>
 </head>
 <body>
+
 <h1>🕯 CANDLE AI</h1>
-<p>Учебная панель анализа валютного рынка</p>
+<p>Учебная панель валютного рынка</p>
 
 <div class="card">
-<h2>EUR/USD</h2>
-<p>Инструмент для изучения валютной пары</p>
+<h2>График EUR/USD</h2>
+<div class="tradingview-widget-container">
+  <div id="tradingview_chart"></div>
+  <script type="text/javascript"
+  src="https://s3.tradingview.com/tv.js"></script>
+  <script type="text/javascript">
+  new TradingView.widget({
+    "width": "100%",
+    "height": 450,
+    "symbol": "FX:EURUSD",
+    "interval": "5",
+    "timezone": "Etc/UTC",
+    "theme": "dark",
+    "style": "1",
+    "locale": "ru",
+    "enable_publishing": false,
+    "allow_symbol_change": true,
+    "container_id": "tradingview_chart"
+  });
+  </script>
+</div>
 </div>
 
 <div class="card">
 <h2>EMA 9 и EMA 21</h2>
-<p>Скользящие средние помогают изучать динамику цены.</p>
+<p>Изучение скользящих средних.</p>
 </div>
 
 <div class="card">
 <h2>RSI</h2>
-<p>Индикатор для изучения силы и динамики движения цены.</p>
+<p>Изучение динамики рынка.</p>
 </div>
 
 <div class="card">
 <h2>MACD</h2>
-<p>Индикатор для изучения изменения импульса рынка.</p>
+<p>Изучение изменения импульса.</p>
 </div>
 
-
-   
 <div class="card">
 <h2>Объём</h2>
-<p>Изучение активности участников рынка.</p>
+<p>Изучение активности рынка. Данные объёма Forex зависят от источника.</p>
 </div>
 
 <p class="note">
-Учебный проект. Данные и индикаторы не являются прогнозом или рекомендацией для сделок.
+Учебный проект. График TradingView может отличаться от котировок брокера.
+Индикаторы не гарантируют будущего движения цены.
 </p>
+
 </body>
 </html>
